@@ -1,31 +1,29 @@
-# ==========================================
-# PARTIE 1 : Saisie et validation d'un étudiant
-# ==========================================
+from menu import afficher_menu
+from etudiants import ajouter_etudiant, afficher_etudiants, rechercher_etudiant
+from notes import saisir_notes, generer_bulletin
+from statistiques import statistiques_classe
 
-print("=== ENREGISTREMENT D'UN ÉTUDIANT ===\n")
+liste_etudiants = []
+notes = {}
 
-matricule = input("Matricule : ")
-nom = input("Nom : ")
-prenom = input("Prénom : ")
-age_str = input("Âge : ")
-filiere = input("Filière : ")
-
-# Conversion des types
-age = int(age_str)
-
-# Validation des conditions
-if age < 16:
-    print("Erreur : l'âge doit être supérieur ou égal à 16 ans.")
-elif matricule == "ETU001":  # Remplacer par un test de doublon réel plus tard
-    print("Erreur : ce matricule existe déjà.")
-else:
-    # Enregistrement réussi
-    print(f"\nÉtudiant {prenom} {nom} enregistré avec succès !")
+while True:
+    afficher_menu()
+    choix = input("Votre choix : ")
     
-    # Résumé formaté
-    print("\n--- RÉSUMÉ ---")
-    print(f"Matricule : {matricule}")
-    print(f"Nom       : {nom}")
-    print(f"Prénom    : {prenom}")
-    print(f"Âge       : {age}")
-    print(f"Filière   : {filiere}")
+    if choix == "1":
+        ajouter_etudiant(liste_etudiants)
+    elif choix == "2":
+        afficher_etudiants(liste_etudiants)
+    elif choix == "3":
+        rechercher_etudiant(liste_etudiants)
+    elif choix == "4":
+        saisir_notes(liste_etudiants, notes)
+    elif choix == "5":
+        generer_bulletin(liste_etudiants, notes)
+    elif choix == "6":
+        statistiques_classe(liste_etudiants, notes)
+    elif choix == "7":
+        print("Au revoir !")
+        break
+    else:
+        print("Choix invalide.")
