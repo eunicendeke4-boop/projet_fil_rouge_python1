@@ -1,31 +1,25 @@
 # ==========================================
-# PARTIE 1 : Saisie et validation d'un étudiant
+# PARTIE 2 : Menu interactif
 # ==========================================
 
-print("=== ENREGISTREMENT D'UN ÉTUDIANT ===\n")
-
-matricule = input("Matricule : ")
-nom = input("Nom : ")
-prenom = input("Prénom : ")
-age_str = input("Âge : ")
-filiere = input("Filière : ")
-
-# Conversion des types
-age = int(age_str)
-
-# Validation des conditions
-if age < 16:
-    print("Erreur : l'âge doit être supérieur ou égal à 16 ans.")
-elif matricule == "ETU001":  # Remplacer par un test de doublon réel plus tard
-    print("Erreur : ce matricule existe déjà.")
-else:
-    # Enregistrement réussi
-    print(f"\nÉtudiant {prenom} {nom} enregistré avec succès !")
+while True:
+    print("\n========================================")
+    print("   GESTION DES ETUDIANTS")
+    print("========================================")
+    print("1. Ajouter un étudiant")
+    print("2. Afficher les étudiants")
+    print("3. Rechercher un étudiant")
+    print("4. Enregistrer les notes")
+    print("5. Afficher le bulletin d'un étudiant")
+    print("6. Afficher les statistiques")
+    print("7. Quitter")
+    print("========================================")
     
-    # Résumé formaté
-    print("\n--- RÉSUMÉ ---")
-    print(f"Matricule : {matricule}")
-    print(f"Nom       : {nom}")
-    print(f"Prénom    : {prenom}")
-    print(f"Âge       : {age}")
-    print(f"Filière   : {filiere}")
+    choix = input("Votre choix : ")
+    
+    if choix == "7":
+        print("Au revoir !")
+        break
+    else:
+        # Ici, on ne fait rien d'autre, la boucle repart directement
+        pass
